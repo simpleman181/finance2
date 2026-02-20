@@ -3,7 +3,7 @@ import { HeroSection } from "@/components/shared/hero-section";
 import { ContentCard, ContentGrid } from "@/components/shared/content-card";
 import { FAQAccordion } from "@/components/shared/faq-accordion";
 import { RelatedPages } from "@/components/shared/related-pages";
-import { CTASection, ContactCTA } from "@/components/shared/cta-section";
+import { CTASection, EducationalCTA } from "@/components/shared/cta-section";
 import { ComparisonTable } from "@/components/shared/comparison-table";
 import { QuickLinks } from "@/components/shared/related-pages";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -309,14 +309,14 @@ export default function HealthInsurancePage() {
         <RelatedPages title="Explore More on Health Insurance" pages={relatedPages} />
 
         {/* CTA */}
-        <CTASection
-          title="Ready to Protect Your Family's Health?"
-          description="Use our comparison tools to find the best health insurance plan. Compare coverage, premiums, and features from top insurers."
-          primaryCta={{ label: "Compare Plans", href: "/health-insurance/best-plans" }}
-          secondaryCta={{ label: "Calculate Premium", href: "/health-insurance/premium-calculator" }}
+        <EducationalCTA
+          title="Continue Learning About Health Insurance"
+          description="Explore more educational content and tools to understand your coverage needs."
+          primaryLabel="Coverage Estimator"
+          primaryHref="/tools/health-coverage-estimator"
+          secondaryLabel="Learn How to Choose"
+          secondaryHref="/tools/compare-health-insurance"
         />
-
-        <ContactCTA />
       </div>
     </div>
   );

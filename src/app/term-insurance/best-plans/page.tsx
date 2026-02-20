@@ -1,391 +1,419 @@
 import { Metadata } from "next";
-import { HeroSection } from "@/components/shared/hero-section";
-import { FAQAccordion } from "@/components/shared/faq-accordion";
-import { RelatedPages } from "@/components/shared/related-pages";
-import { CTASection } from "@/components/shared/cta-section";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
-  Award,
-  TrendingUp,
   Shield,
-  IndianRupee,
-  Star,
   CheckCircle,
+  AlertTriangle,
+  BookOpen,
   ArrowRight,
+  FileCheck,
+  TrendingUp,
+  IndianRupee,
+  FileText,
+  Award,
+  Clock,
 } from "lucide-react";
-import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Best Term Insurance Plans in India 2024 | Comparison & Review",
-  description: "Compare the best term insurance plans in India from top insurers. Compare premiums, claim settlement ratios, key features, and find the right plan for your needs.",
-  keywords: ["best term insurance", "term insurance comparison", "top term plans India", "HDFC term insurance", "ICICI term insurance", "term insurance review"],
+  title: "Understanding Term Insurance Plans | Educational Guide for India",
+  description: "Learn how to understand and evaluate term insurance plans in India. Educational guide on coverage types, features, and factors to consider when selecting term insurance.",
+  keywords: ["term insurance education", "understanding term plans", "term insurance features India", "term insurance guide"],
 };
 
-const topPlans = [
+const planTypes = [
   {
-    insurer: "HDFC Life",
-    plan: "Click 2 Protect Super",
-    claimRatio: 99.35,
-    premium: 470,
-    features: ["Instant policy issuance", "Multiple payout options", "Critical illness rider"],
-    rating: 4.8,
-    color: "#1e40af",
+    title: "Level Term Insurance",
+    description: "The most basic and affordable type where the sum assured remains constant throughout the policy term. Premium remains level too.",
+    features: [
+      "Fixed death benefit throughout policy term",
+      "Most affordable premium option",
+      "Simple to understand and compare",
+      "Available from all major insurers",
+    ],
+    idealFor: "Young families with stable income needs",
   },
   {
-    insurer: "ICICI Prudential",
-    plan: "iProtect Smart",
-    claimRatio: 98.58,
-    premium: 485,
-    features: ["Wellness benefits", "Terminal illness cover", "Accidental death benefit"],
-    rating: 4.7,
-    color: "#059669",
+    title: "Increasing Term Insurance",
+    description: "Sum assured increases by a fixed percentage (usually 5-10%) annually to combat inflation and rising lifestyle needs.",
+    features: [
+      "Coverage increases every year automatically",
+      "Helps fight inflation impact",
+      "Higher premium than level term",
+      "Good for long-term protection",
+    ],
+    idealFor: "Young individuals planning long-term coverage",
   },
   {
-    insurer: "Max Life",
-    plan: "Smart Secure Plus",
-    claimRatio: 99.34,
-    premium: 492,
-    features: ["5% additional sum assured", "Premium break option", "Health check-ups"],
-    rating: 4.8,
-    color: "#7c3aed",
+    title: "Decreasing Term Insurance",
+    description: "Coverage decreases over time, typically aligned with decreasing liabilities like home loans. Premium remains constant.",
+    features: [
+      "Coverage decreases over policy term",
+      "Often used for loan protection",
+      "Lower premium than level term",
+      "Matches reducing financial obligations",
+    ],
+    idealFor: "Those with decreasing liabilities (home loans)",
   },
   {
-    insurer: "Tata AIA",
-    plan: "Sampoorna Raksha Supreme",
-    claimRatio: 99.13,
-    premium: 478,
-    features: ["Lumpsum + monthly income", "Waiver of premium", "Terminal illness benefit"],
-    rating: 4.7,
-    color: "#dc2626",
-  },
-  {
-    insurer: "SBI Life",
-    plan: "eShield Next",
-    claimRatio: 97.88,
-    premium: 465,
-    features: ["Auto claim settlement", "Increasing cover option", "Special rates for women"],
-    rating: 4.6,
-    color: "#ea580c",
-  },
-  {
-    insurer: "Bajaj Allianz",
-    plan: "Smart Secure Goal",
-    claimRatio: 99.02,
-    premium: 499,
-    features: ["Return of premium option", "Critical illness riders", "Flexi claims"],
-    rating: 4.6,
-    color: "#0891b2",
+    title: "Return of Premium (ROP)",
+    description: "Returns all premiums paid if you survive the policy term. Significantly higher premium than regular term insurance.",
+    features: [
+      "Premium returned if you survive term",
+      "Much higher premium (40-50% more)",
+      "Considered a savings element",
+      "Survival benefit guaranteed",
+    ],
+    idealFor: "Those wanting survival benefits",
   },
 ];
 
-const comparisonFactors = [
+const commonFeatures = [
   {
+    title: "Death Benefit Payout Options",
+    description: "Understand the different ways the sum assured can be paid to your nominees:",
+    options: [
+      { type: "Lump Sum", desc: "Entire amount paid at once - most common option" },
+      { type: "Monthly Income", desc: "Fixed monthly payments for a specified period" },
+      { type: "Combination", desc: "Part lump sum + part monthly income" },
+      { type: "Increasing Income", desc: "Monthly income that increases over time" },
+    ],
+  },
+  {
+    title: "Policy Term Options",
+    description: "The duration for which coverage is provided:",
+    options: [
+      { type: "Regular Pay", desc: "Pay premiums for entire policy duration" },
+      { type: "Limited Pay", desc: "Pay premiums for shorter period (e.g., 10 years)" },
+      { type: "Single Pay", desc: "One-time premium payment" },
+    ],
+  },
+];
+
+const whatToCheck = [
+  {
+    icon: FileCheck,
     title: "Claim Settlement Ratio",
-    description: "This is the percentage of claims settled by an insurer out of total claims received. A ratio above 95% indicates high reliability. Always prefer insurers with consistent high claim ratios over multiple years.",
-    tip: "Look for trends over 3-5 years, not just one year",
+    description: "Check the insurer's track record of settling claims. Published annually by IRDAI, look for ratios above 95% for reliability.",
+    tip: "Compare 3-5 year trends, not just one year",
   },
   {
-    title: "Premium Amount",
-    description: "Lower premium doesn't always mean better value. Compare what's included in the base plan. Some insurers include riders in base premium while others charge extra. Always compare for identical coverage.",
-    tip: "Get quotes for the same coverage amount and term",
+    icon: IndianRupee,
+    title: "Premium Structure",
+    description: "Understand what affects your premium - age, health, lifestyle, occupation. Premiums vary significantly between insurers.",
+    tip: "Compare quotes for identical coverage amounts",
   },
   {
-    title: "Policy Features",
-    description: "Look for features like increasing sum assured, premium waiver on disability, terminal illness benefit, and flexible payout options. These features can significantly enhance your coverage.",
-    tip: "Choose features based on your specific needs",
+    icon: FileText,
+    title: "Policy Exclusions",
+    description: "Know what's NOT covered. Common exclusions include suicide (first year), dangerous activities, pre-existing conditions.",
+    tip: "Read the fine print carefully",
   },
   {
-    title: "Rider Options",
-    description: "Critical illness, accidental death, and waiver of premium riders add valuable protection. Check the illnesses covered, claim limits, and premium costs for each rider.",
-    tip: "Critical illness rider is highly recommended",
+    icon: Shield,
+    title: "Rider Availability",
+    description: "Additional covers like critical illness, accidental death, waiver of premium can enhance protection.",
+    tip: "Critical illness rider is highly valuable",
   },
   {
-    title: "Customer Service",
-    description: "Check online reviews, IRDAI complaint ratios, and ease of claim process. Good customer service is crucial during claim settlement when your family needs support the most.",
-    tip: "Test their helpline before buying",
+    icon: Clock,
+    title: "Entry/Exit Age",
+    description: "Check minimum and maximum entry age, maturity age. Most policies mature at 70-80 years.",
+    tip: "Buy early for lower premiums",
   },
   {
-    title: "Financial Stability",
-    description: "Check the insurer's solvency ratio (should be above 1.5) and credit rating from agencies like ICRA, CRISIL. This indicates the insurer's ability to honor claims.",
-    tip: "Solvency ratio above 1.8 is excellent",
+    icon: Award,
+    title: "Solvency Ratio",
+    description: "Indicates insurer's financial health. A ratio above 1.5 (IRDAI mandate) suggests ability to honor claims.",
+    tip: "Higher ratio means better financial stability",
   },
 ];
 
 const faqs = [
   {
-    question: "Which is the best term insurance company in India?",
-    answer: "There's no single best company as it depends on your specific needs. However, HDFC Life, Max Life, and ICICI Prudential consistently rank high due to their high claim settlement ratios (above 98%), strong financial stability, and comprehensive features. Compare plans based on claim ratio, premium, and features relevant to you.",
+    question: "What is the difference between term insurance and life insurance?",
+    answer: "Term insurance is a type of life insurance that provides pure risk coverage for a specific period. Unlike traditional life insurance (endowment or money-back plans), term insurance has no investment component or maturity benefit. It offers the highest coverage at the lowest premium but pays only if death occurs during the policy term.",
   },
   {
-    question: "Is online term insurance better than offline?",
-    answer: "Online term insurance is typically 20-30% cheaper as there are no agent commissions. The policy terms are identical whether bought online or offline. Online plans also offer instant issuance for young, healthy individuals. The main difference is that offline purchases provide agent support during claims.",
+    question: "How much term insurance coverage should I have?",
+    answer: "A common rule of thumb is 10-20 times your annual income. However, a more accurate approach is the Human Life Value (HLV) method which considers your future earnings, existing liabilities (loans), future expenses (children's education, marriage), and family's regular expenses. Use our coverage calculator for a personalized estimate.",
   },
   {
-    question: "What documents are needed to buy term insurance?",
-    answer: "You'll need identity proof (PAN, Aadhaar), address proof, age proof, income proof (salary slips or ITR), and photographs. For coverage above ₹50 lakhs or if you have health conditions, medical tests may be required. The insurer arranges these tests at their cost.",
+    question: "What happens if I miss a premium payment?",
+    answer: "Most policies offer a grace period of 15-30 days for monthly premiums and 30 days for annual premiums. If you miss the grace period, the policy lapses. However, you can revive a lapsed policy within 2-5 years (varies by insurer) by paying pending premiums with interest and possibly undergoing medical tests.",
   },
   {
-    question: "Can I switch my term insurance to another company?",
-    answer: "Unlike health insurance, term insurance doesn't have portability. However, you can buy a new policy and let the old one lapse. Consider this only if the new premium is significantly lower or if you need higher coverage. Remember that premium increases with age, so switching may not always be beneficial.",
+    question: "Can I have multiple term insurance policies?",
+    answer: "Yes, you can have multiple term insurance policies from different insurers. However, you must disclose existing policies when applying for a new one. Having multiple policies can be useful for staggering coverage as liabilities reduce over time. Claims from all policies can be made together.",
   },
   {
-    question: "Should I buy riders with my term insurance?",
-    answer: "Critical illness and accidental death riders are valuable additions. Critical illness rider provides a lumpsum if you're diagnosed with a covered illness like cancer or heart attack. Accidental death rider provides additional payout if death is due to accident. These riders are cheaper when bought with the base policy than separately.",
+    question: "Is medical test mandatory for term insurance?",
+    answer: "Medical tests are usually required for coverage above ₹50 lakhs or for applicants above a certain age (usually 40-45 years). Some insurers offer policies without medical tests up to certain coverage limits, but these may have higher premiums or limited coverage. Medical tests are typically conducted at insurer's cost.",
   },
   {
-    question: "How accurate are online term insurance calculators?",
-    answer: "Online calculators provide estimates based on standard parameters. The actual premium depends on your health assessment, family medical history, lifestyle habits, and occupation. After medical tests, the insurer may offer standard terms, load the premium, or in rare cases, decline coverage.",
+    question: "What is the difference between online and offline term insurance?",
+    answer: "Online term insurance is purchased directly from insurer's website, usually 20-30% cheaper due to no agent commission. Offline is purchased through agents who provide guidance but cost more. Policy terms and claim process are identical. Online policies often have instant issuance for young, healthy applicants.",
   },
 ];
 
-const relatedPages = [
-  { title: "Complete Term Insurance Guide", description: "Everything you need to know about term insurance", href: "/term-insurance", icon: <Shield className="h-5 w-5" /> },
-  { title: "How Much Cover", description: "Calculate your ideal coverage amount", href: "/term-insurance/how-much-cover", icon: <TrendingUp className="h-5 w-5" /> },
-  { title: "Claim Settlement Ratio", description: "Compare claim ratios of insurers", href: "/term-insurance/claim-settlement-ratio", icon: <Award className="h-5 w-5" /> },
-  { title: "Premium Calculator", description: "Calculate your term insurance premium", href: "/term-insurance/premium-calculator", icon: <IndianRupee className="h-5 w-5" /> },
-];
-
-export default function BestPlansPage() {
+export default function UnderstandingTermPlansPage() {
   return (
-    <div>
-      <HeroSection
-        badge="Plan Comparison"
-        title="Best Term Insurance Plans"
-        titleHighlight="in India 2024"
-        description="Compare the top term insurance plans from leading insurers. Analyze premiums, claim settlement ratios, features, and find the perfect plan for your family's protection."
-        primaryCta={{ label: "Compare Plans", href: "/tools/compare-term-insurance" }}
-        secondaryCta={{ label: "Calculate Premium", href: "/term-insurance/premium-calculator" }}
-        variant="gradient"
-      />
-
-      <div className="container px-4 md:px-6 py-12">
-        {/* Top Plans Table */}
-        <section className="mb-12">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Top Term Insurance Plans Comparison
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Premium shown is for ₹1 crore coverage, 30-year-old non-smoker, 30-year policy term
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+      <section className="hero-gradient text-white py-12">
+        <div className="container px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto">
+            <Badge className="bg-white/20 text-white border-0 mb-4">
+              <BookOpen className="h-3 w-3 mr-1" />
+              Educational Guide
+            </Badge>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              Understanding Term Insurance Plans
+            </h1>
+            <p className="text-lg text-blue-100">
+              A comprehensive educational guide to help you understand different types of term insurance, 
+              their features, and factors to consider when evaluating options.
             </p>
           </div>
+        </div>
+      </section>
 
-          <Card className="overflow-hidden">
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-slate-50">
-                    <TableHead>Insurer</TableHead>
-                    <TableHead>Plan Name</TableHead>
-                    <TableHead className="text-center">Claim Ratio</TableHead>
-                    <TableHead className="text-center">Monthly Premium</TableHead>
-                    <TableHead className="text-center">Rating</TableHead>
-                    <TableHead>Key Features</TableHead>
-                    <TableHead></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {topPlans.map((plan, index) => (
-                    <TableRow key={index} className="hover:bg-slate-50">
-                      <TableCell className="font-medium">{plan.insurer}</TableCell>
-                      <TableCell>{plan.plan}</TableCell>
-                      <TableCell className="text-center">
-                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                          {plan.claimRatio}%
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-center font-semibold">₹{plan.premium}</TableCell>
-                      <TableCell className="text-center">
-                        <div className="flex items-center justify-center gap-1">
-                          <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                          {plan.rating}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap gap-1">
-                          {plan.features.map((feature, i) => (
-                            <Badge key={i} variant="secondary" className="text-xs">
-                              {feature}
-                            </Badge>
-                          ))}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <Button size="sm" asChild>
-                          <Link href="/tools/compare-term-insurance">
-                            View
-                          </Link>
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+      {/* Important Notice */}
+      <section className="bg-amber-50 border-b border-amber-200">
+        <div className="container px-4 md:px-6 py-4">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-amber-800">
+              <strong>Educational Content:</strong> This guide explains term insurance concepts for educational purposes. 
+              We do not recommend or sell any specific insurance products. Consult a licensed insurance advisor for personalized advice.
             </div>
-          </Card>
-
-          <div className="mt-4 text-sm text-muted-foreground text-center">
-            * Premiums are indicative and may vary based on individual profile
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Comparison Factors */}
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-            How to Compare Term Insurance Plans
+      <div className="container px-4 md:px-6 py-12">
+        {/* Introduction */}
+        <Card className="mb-8 border-l-4 border-l-[#1e40af]">
+          <CardContent className="pt-6">
+            <h2 className="text-xl font-semibold mb-3">What is Term Insurance?</h2>
+            <p className="text-muted-foreground">
+              Term insurance is the simplest and most affordable form of life insurance. It provides financial protection 
+              to your family by paying a death benefit if you pass away during the policy term. Unlike traditional life 
+              insurance plans, term insurance has no investment component - it offers pure risk coverage at the lowest cost. 
+              Understanding the different types and features helps you make an informed decision based on your specific needs.
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Plan Types */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <TrendingUp className="h-6 w-6 text-[#1e40af]" />
+            Types of Term Insurance Plans
           </h2>
-          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {comparisonFactors.map((factor, index) => (
-              <Card key={index}>
+            {planTypes.map((plan, index) => (
+              <Card key={index} className="h-full">
                 <CardHeader>
-                  <CardTitle className="text-lg">{factor.title}</CardTitle>
+                  <CardTitle className="text-lg">{plan.title}</CardTitle>
+                  <CardDescription>{plan.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground mb-4">{factor.description}</p>
-                  <div className="bg-blue-50 p-3 rounded-lg">
-                    <p className="text-sm text-[#1e40af]">
-                      <CheckCircle className="h-4 w-4 inline mr-1" />
-                      {factor.tip}
+                  <ul className="space-y-2 mb-4">
+                    {plan.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm">
+                        <CheckCircle className="h-4 w-4 text-[#059669] flex-shrink-0 mt-0.5" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="bg-slate-50 p-3 rounded-lg">
+                    <p className="text-sm text-muted-foreground">
+                      <strong>Ideal for:</strong> {plan.idealFor}
                     </p>
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </section>
+        </div>
 
-        {/* Featured Plans */}
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-            Featured Plans for Different Needs
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="border-2 border-[#1e40af]">
-              <CardHeader className="bg-[#1e40af] text-white rounded-t-lg">
-                <Badge className="bg-white text-[#1e40af] w-fit mb-2">Best Overall</Badge>
-                <CardTitle>HDFC Click 2 Protect Super</CardTitle>
+        {/* Common Features */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Key Features to Understand</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {commonFeatures.map((feature, index) => (
+              <Card key={index}>
+                <CardHeader>
+                  <CardTitle className="text-lg">{feature.title}</CardTitle>
+                  <CardDescription>{feature.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {feature.options.map((option, i) => (
+                      <div key={i} className="flex gap-3 p-2 bg-slate-50 rounded">
+                        <Badge variant="outline" className="flex-shrink-0">{option.type}</Badge>
+                        <span className="text-sm">{option.desc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* What to Check */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">What to Check When Evaluating Plans</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {whatToCheck.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <Card key={index} className="h-full">
+                  <CardContent className="pt-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#1e40af]/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="h-5 w-5 text-[#1e40af]" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold mb-1">{item.title}</h3>
+                        <p className="text-sm text-muted-foreground mb-2">{item.description}</p>
+                        <p className="text-xs text-[#1e40af] bg-blue-50 p-2 rounded">
+                          💡 {item.tip}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Do's and Don'ts */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Do's and Don'ts</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="border-green-200 bg-green-50">
+              <CardHeader>
+                <CardTitle className="text-[#059669] flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5" />
+                  Do's
+                </CardTitle>
               </CardHeader>
-              <CardContent className="pt-6">
+              <CardContent>
                 <ul className="space-y-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">99.35% claim settlement ratio</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Instant online issuance</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Multiple payout options</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Comprehensive rider options</span>
-                  </li>
+                  {[
+                    "Compare claim settlement ratios over multiple years",
+                    "Disclose all health information honestly",
+                    "Choose coverage based on family's actual needs",
+                    "Read policy exclusions carefully",
+                    "Inform nominees about policy details",
+                    "Review coverage as your life changes",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm">
+                      <CheckCircle className="h-4 w-4 text-[#059669] flex-shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
                 </ul>
-                <Button className="w-full mt-4" asChild>
-                  <Link href="/tools/compare-term-insurance">
-                    Compare Now
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
               </CardContent>
             </Card>
-
-            <Card className="border-2 border-[#059669]">
-              <CardHeader className="bg-[#059669] text-white rounded-t-lg">
-                <Badge className="bg-white text-[#059669] w-fit mb-2">Best Value</Badge>
-                <CardTitle>SBI Life eShield Next</CardTitle>
+            <Card className="border-red-200 bg-red-50">
+              <CardHeader>
+                <CardTitle className="text-[#dc2626] flex items-center gap-2">
+                  <AlertTriangle className="h-5 w-5" />
+                  Don'ts
+                </CardTitle>
               </CardHeader>
-              <CardContent className="pt-6">
+              <CardContent>
                 <ul className="space-y-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Competitive premium rates</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Auto claim settlement</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Special rates for women</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Increasing cover option</span>
-                  </li>
+                  {[
+                    "Hide medical history or lifestyle habits",
+                    "Choose based only on lowest premium",
+                    "Ignore the claim settlement track record",
+                    "Skip understanding policy exclusions",
+                    "Delay buying - premiums increase with age",
+                    "Buy without understanding terms and conditions",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm">
+                      <AlertTriangle className="h-4 w-4 text-[#dc2626] flex-shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
                 </ul>
-                <Button className="w-full mt-4" asChild>
-                  <Link href="/tools/compare-term-insurance">
-                    Compare Now
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 border-[#7c3aed]">
-              <CardHeader className="bg-[#7c3aed] text-white rounded-t-lg">
-                <Badge className="bg-white text-[#7c3aed] w-fit mb-2">Best Features</Badge>
-                <CardTitle>Max Life Smart Secure Plus</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="space-y-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">5% additional sum assured</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Premium break option</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Free health check-ups</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Highest claim ratio (99.34%)</span>
-                  </li>
-                </ul>
-                <Button className="w-full mt-4" asChild>
-                  <Link href="/tools/compare-term-insurance">
-                    Compare Now
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
               </CardContent>
             </Card>
           </div>
-        </section>
+        </div>
 
         {/* FAQs */}
-        <FAQAccordion faqs={faqs} title="Frequently Asked Questions" />
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <Card key={index}>
+                <CardHeader>
+                  <CardTitle className="text-base">{faq.question}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
 
-        {/* Related Pages */}
-        <RelatedPages title="Learn More About Term Insurance" pages={relatedPages} />
+        {/* Educational Tools */}
+        <Card className="bg-gradient-to-r from-[#1e40af] to-[#059669] text-white">
+          <CardContent className="pt-6">
+            <div className="text-center mb-6">
+              <h3 className="text-xl font-bold mb-2">Educational Tools</h3>
+              <p className="text-blue-100">Use our calculators to understand your coverage needs</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild className="bg-white text-[#1e40af] hover:bg-blue-50">
+                <Link href="/tools/term-coverage-calculator">
+                  <Shield className="mr-2 h-4 w-4" />
+                  Coverage Estimator
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="border-white text-white hover:bg-white/10">
+                <Link href="/term-insurance/how-much-cover">
+                  Learn About Coverage
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
 
-        {/* CTA */}
-        <CTASection
-          title="Compare Plans Side by Side"
-          description="Use our comparison tool to analyze multiple plans, check premiums, and find the best term insurance for your needs."
-          primaryCta={{ label: "Compare Now", href: "/tools/compare-term-insurance" }}
-          secondaryCta={{ label: "Get Quote", href: "/term-insurance/premium-calculator" }}
-        />
+        {/* Official Resources */}
+        <div className="mt-12 text-center">
+          <p className="text-sm text-muted-foreground mb-2">
+            Verify information from official sources:
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <a 
+              href="https://www.irdai.gov.in/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-[#1e40af] hover:underline"
+            >
+              IRDAI Website
+            </a>
+            <a 
+              href="https://www.labservices.irdai.gov.in/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-[#1e40af] hover:underline"
+            >
+              IRDAI Integrated Portal
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

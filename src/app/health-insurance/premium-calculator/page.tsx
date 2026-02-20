@@ -17,9 +17,10 @@ import {
 import {
   Calculator,
   Heart,
-  Users,
   CheckCircle,
   Info,
+  AlertTriangle,
+  BookOpen,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -71,13 +72,30 @@ export default function HealthPremiumCalculator() {
       <section className="hero-gradient text-white py-12">
         <div className="container px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <Badge className="bg-white/20 text-white border-0 mb-4">Free Calculator</Badge>
+            <Badge className="bg-white/20 text-white border-0 mb-4">
+              <BookOpen className="h-3 w-3 mr-1" />
+              Educational Tool
+            </Badge>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-              Health Insurance Premium Calculator
+              Health Insurance Premium Estimator
             </h1>
             <p className="text-lg text-blue-100">
-              Calculate your health insurance premium instantly. Get estimates for individual and family floater plans.
+              Understand how health insurance premiums are calculated. This educational tool 
+              helps you learn about factors affecting your premium.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Educational Notice */}
+      <section className="bg-amber-50 border-b border-amber-200">
+        <div className="container px-4 md:px-6 py-4">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-amber-800">
+              <strong>Educational Purpose:</strong> This calculator demonstrates how premiums are estimated. 
+              Actual premiums vary by insurer and depend on medical history. We do not sell insurance.
+            </div>
           </div>
         </div>
       </section>
@@ -89,15 +107,18 @@ export default function HealthPremiumCalculator() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Calculator className="h-5 w-5 text-[#059669]" />
-                  Enter Your Details
+                  Enter Parameters to Learn
                 </CardTitle>
+                <CardDescription>
+                  See how different factors affect your premium calculation
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 {/* Age */}
                 <div className="space-y-3">
                   <div className="flex justify-between">
                     <Label>Eldest Member Age: {age} years</Label>
-                    <Badge variant="outline">{age < 35 ? "Low Risk" : age < 50 ? "Moderate Risk" : "High Risk"}</Badge>
+                    <Badge variant="outline">{age < 35 ? "Lower Premium" : age < 50 ? "Moderate Premium" : "Higher Premium"}</Badge>
                   </div>
                   <Slider
                     value={[age]}
@@ -111,6 +132,9 @@ export default function HealthPremiumCalculator() {
                     <span>18 years</span>
                     <span>70 years</span>
                   </div>
+                  <p className="text-xs text-muted-foreground">
+                    Premium typically increases with age due to higher health risks
+                  </p>
                 </div>
 
                 {/* Plan Type */}
@@ -123,13 +147,16 @@ export default function HealthPremiumCalculator() {
                   >
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="individual" id="individual" />
-                      <Label htmlFor="individual">Individual</Label>
+                      <Label htmlFor="individual" className="cursor-pointer">Individual</Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="floater" id="floater" />
-                      <Label htmlFor="floater">Family Floater</Label>
+                      <Label htmlFor="floater" className="cursor-pointer">Family Floater</Label>
                     </div>
                   </RadioGroup>
+                  <p className="text-xs text-muted-foreground">
+                    Family floaters often provide better value for young families
+                  </p>
                 </div>
 
                 {/* Members for Floater */}
@@ -166,10 +193,13 @@ export default function HealthPremiumCalculator() {
                       ))}
                     </SelectContent>
                   </Select>
+                  <p className="text-xs text-muted-foreground">
+                    Consider medical inflation and healthcare costs in your city when choosing coverage
+                  </p>
                 </div>
 
                 <Button onClick={calculatePremium} className="w-full cta-button text-white" size="lg">
-                  Calculate Premium
+                  Calculate Estimate
                 </Button>
               </CardContent>
             </Card>
@@ -179,11 +209,11 @@ export default function HealthPremiumCalculator() {
             {showBreakdown && premium ? (
               <Card className="sticky top-20">
                 <CardHeader className="bg-[#059669] text-white">
-                  <CardTitle className="text-lg">Your Premium Estimate</CardTitle>
+                  <CardTitle className="text-lg">Estimated Premium</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-6">
                   <div className="text-center mb-6">
-                    <p className="text-sm text-muted-foreground mb-2">Annual Premium</p>
+                    <p className="text-sm text-muted-foreground mb-2">Approximate Annual Premium</p>
                     <p className="text-4xl font-bold text-[#059669]">₹{premium?.toLocaleString("en-IN")}</p>
                     <p className="text-sm text-muted-foreground mt-1">(incl. 18% GST)</p>
                   </div>
@@ -204,7 +234,7 @@ export default function HealthPremiumCalculator() {
                       </div>
                     )}
                     <div className="flex justify-between text-sm">
-                      <span>Monthly Premium</span>
+                      <span>Monthly Equivalent</span>
                       <span className="font-medium">₹{Math.round((premium || 0) / 12).toLocaleString("en-IN")}</span>
                     </div>
                   </div>
@@ -215,16 +245,21 @@ export default function HealthPremiumCalculator() {
                       Tax Benefit
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      Save up to ₹{Math.round((premium || 0) * 0.3).toLocaleString("en-IN")} in taxes under Section 80D
+                      Premiums eligible for deduction under Section 80D
                     </p>
                   </div>
 
                   <div className="space-y-3">
                     <Button asChild className="w-full cta-button text-white">
-                      <Link href="/tools/compare-health-insurance">Compare Plans</Link>
+                      <Link href="/tools/compare-health-insurance">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Learn How to Choose
+                      </Link>
                     </Button>
                     <Button asChild variant="outline" className="w-full">
-                      <Link href="/health-insurance/best-plans">View Best Plans</Link>
+                      <Link href="/health-insurance/how-much-cover">
+                        Understand Coverage
+                      </Link>
                     </Button>
                   </div>
                 </CardContent>
@@ -235,13 +270,107 @@ export default function HealthPremiumCalculator() {
                   <div className="text-center py-8">
                     <Heart className="h-16 w-16 text-slate-300 mx-auto mb-4" />
                     <p className="text-muted-foreground">
-                      Fill in your details to see premium estimate
+                      Adjust parameters to see how premium is calculated
                     </p>
                   </div>
                 </CardContent>
               </Card>
             )}
           </div>
+        </div>
+
+        {/* Info Section */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Info className="h-5 w-5 text-[#059669]" />
+                How Premium is Calculated
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span><strong>Age:</strong> Older individuals pay more due to higher health risks</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span><strong>Coverage:</strong> Higher sum insured means higher premium (with volume discounts)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span><strong>Plan Type:</strong> Family floaters often have better per-person rates</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span><strong>Location:</strong> Metro cities typically have higher premiums</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span><strong>Medical History:</strong> Pre-existing conditions may increase premium</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-amber-500" />
+                Important Notes
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span>This is an educational estimate. Actual premiums vary by insurer.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span>Premium shown includes 18% GST as applicable.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span>Pre-existing diseases may affect premium and waiting periods.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span>Co-payment and sub-limits affect final premium.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                  <span>This is not an offer to sell insurance.</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Educational CTA */}
+        <div className="mt-12 text-center">
+          <Card className="max-w-2xl mx-auto bg-gradient-to-r from-[#059669] to-[#1e40af] text-white">
+            <CardContent className="pt-6">
+              <h3 className="text-xl font-bold mb-2">Continue Learning</h3>
+              <p className="text-green-100 mb-4">
+                Understand what factors to consider when evaluating health insurance options
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Button asChild className="bg-white text-[#059669] hover:bg-green-50">
+                  <Link href="/tools/compare-health-insurance">
+                    <BookOpen className="mr-2 h-4 w-4" />
+                    Learn How to Choose
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="border-white text-white hover:bg-white/10">
+                  <Link href="/health-insurance">
+                    Full Insurance Guide
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

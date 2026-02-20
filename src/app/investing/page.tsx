@@ -3,7 +3,7 @@ import { HeroSection } from "@/components/shared/hero-section";
 import { ContentCard, ContentGrid } from "@/components/shared/content-card";
 import { FAQAccordion } from "@/components/shared/faq-accordion";
 import { RelatedPages } from "@/components/shared/related-pages";
-import { CTASection, ContactCTA } from "@/components/shared/cta-section";
+import { CTASection, EducationalCTA } from "@/components/shared/cta-section";
 import { QuickLinks } from "@/components/shared/related-pages";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -337,14 +337,14 @@ export default function InvestingGuidePage() {
         <RelatedPages title="Explore More Investment Topics" pages={relatedPages} />
 
         {/* CTA */}
-        <CTASection
-          title="Start Your Investment Journey Today"
-          description="Use our calculators to plan your investments and see how your money can grow over time."
-          primaryCta={{ label: "SIP Calculator", href: "/tools/sip-return-calculator" }}
-          secondaryCta={{ label: "Retirement Calculator", href: "/investing/retirement-calculator" }}
+        <EducationalCTA
+          title="Continue Learning About Personal Finance"
+          description="Explore more educational content and tools to build your financial knowledge."
+          primaryLabel="SIP Calculator"
+          primaryHref="/tools/sip-return-calculator"
+          secondaryLabel="Retirement Calculator"
+          secondaryHref="/investing/retirement-calculator"
         />
-
-        <ContactCTA />
       </div>
     </div>
   );

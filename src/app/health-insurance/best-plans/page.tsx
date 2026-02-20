@@ -1,314 +1,458 @@
 import { Metadata } from "next";
-import { HeroSection } from "@/components/shared/hero-section";
-import { FAQAccordion } from "@/components/shared/faq-accordion";
-import { RelatedPages } from "@/components/shared/related-pages";
-import { CTASection } from "@/components/shared/cta-section";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
   Heart,
-  Shield,
-  IndianRupee,
   CheckCircle,
-  Star,
+  AlertTriangle,
+  BookOpen,
   ArrowRight,
-  Users,
   Building,
-  Award,
+  Users,
+  Clock,
+  IndianRupee,
+  Shield,
+  FileText,
 } from "lucide-react";
-import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Best Health Insurance Plans in India 2024 | Compare & Review",
-  description: "Compare the best health insurance plans in India from top insurers like Star Health, HDFC Ergo, ICICI Lombard. Compare coverage, premiums, features, and claim ratios.",
-  keywords: ["best health insurance India", "health insurance comparison", "top mediclaim policies", "Star Health", "HDFC Ergo health insurance"],
+  title: "Understanding Health Insurance Plans | Educational Guide for India",
+  description: "Learn how to understand and evaluate health insurance plans in India. Educational guide on plan types, coverage features, and factors to consider.",
+  keywords: ["health insurance education", "understanding health plans", "mediclaim India", "health insurance guide"],
 };
 
-const topPlans = [
+const planTypes = [
   {
-    insurer: "Star Health",
-    plan: "Family Health Optima",
-    sumInsured: "₹10-25 L",
-    premium: "₹8,000-15,000",
-    claimRatio: 82.4,
-    network: 14000,
-    features: ["No claim bonus up to 50%", "No pre-medical check-up till 50 years", "Automatic restoration", "Cover for day care procedures"],
-    rating: 4.7,
-    color: "#dc2626",
+    title: "Individual Health Insurance",
+    description: "Covers a single person with a dedicated sum insured. Each family member has separate coverage.",
+    features: [
+      "Separate sum insured for each person",
+      "Coverage not shared with others",
+      "Premium based on individual age/health",
+      "Can customize coverage per family member",
+    ],
+    idealFor: "Families with elderly members or those with specific health needs",
   },
   {
-    insurer: "HDFC Ergo",
-    plan: "my:health Suraksha",
-    sumInsured: "₹5-75 L",
-    premium: "₹7,000-18,000",
-    claimRatio: 86.5,
-    network: 12000,
-    features: ["Daily cash benefit", "No room rent limit", "No claim bonus", "Vaccination cover"],
-    rating: 4.6,
-    color: "#1e40af",
+    title: "Family Floater Health Insurance",
+    description: "Single policy covering entire family with shared sum insured. More flexible and usually economical.",
+    features: [
+      "One sum insured shared by all members",
+      "Generally more cost-effective",
+      "Flexible utilization of coverage",
+      "Single premium for entire family",
+    ],
+    idealFor: "Young families with low to moderate health risks",
   },
   {
-    insurer: "ICICI Lombard",
-    plan: "Health AdvantEDGE",
-    sumInsured: "₹3-1 Cr",
-    premium: "₹6,500-20,000",
-    claimRatio: 84.2,
-    network: 11000,
-    features: ["Global coverage", "Wellness rewards", "OPD cover", "No sub-limits"],
-    rating: 4.6,
-    color: "#059669",
+    title: "Senior Citizen Health Insurance",
+    description: "Designed for people above 60 years with features suited to their needs.",
+    features: [
+      "Higher entry age (up to 80 years)",
+      "Co-payment typically applicable",
+      "Shorter waiting periods in some plans",
+      "Annual health check-ups included",
+    ],
+    idealFor: "Individuals above 60 years seeking health coverage",
   },
   {
-    insurer: "Care Health",
-    plan: "Care Supreme",
-    sumInsured: "₹5-1 Cr",
-    premium: "₹7,500-16,000",
-    claimRatio: 85.3,
-    network: 15000,
-    features: ["Unlimited automatic restoration", "No room rent capping", "Annual health checkup", "No claim bonus 100%"],
-    rating: 4.5,
-    color: "#7c3aed",
+    title: "Critical Illness Insurance",
+    description: "Pays lump sum on diagnosis of specified critical illnesses like cancer, heart attack, stroke.",
+    features: [
+      "Lump sum payout on diagnosis",
+      "Fixed list of covered illnesses",
+      "No hospitalization required for claim",
+      "Can be standalone or rider",
+    ],
+    idealFor: "Those with family history of critical illnesses",
   },
   {
-    insurer: "Niva Bupa",
-    plan: "Health Companion",
-    sumInsured: "₹5-1 Cr",
-    premium: "₹8,000-17,000",
-    claimRatio: 83.1,
-    network: 10000,
-    features: ["OPD expenses cover", "International coverage", "Wellness program", "Unlimited recharge"],
-    rating: 4.5,
-    color: "#ea580c",
+    title: "Personal Accident Insurance",
+    description: "Covers accidental death, disability, and injuries. Complements health insurance.",
+    features: [
+      "Covers accidental death & disability",
+      "Medical expenses from accidents",
+      "Lower premium than health insurance",
+      "Worldwide coverage often available",
+    ],
+    idealFor: "Everyone as supplement to health insurance",
   },
 ];
 
-const comparisonFactors = [
+const keyFeatures = [
   {
-    title: "Sum Insured Options",
-    description: "Check if the insurer offers the coverage amount you need. Higher sum insured options provide flexibility as your needs grow.",
+    icon: IndianRupee,
+    title: "Sum Insured",
+    description: "Maximum amount payable for medical expenses. Choose based on healthcare costs in your city.",
+    considerations: [
+      "Metro cities need higher coverage",
+      "Account for medical inflation (10-15% annually)",
+      "Consider family size and age",
+      "Can add super top-up for extra coverage",
+    ],
   },
   {
+    icon: Building,
     title: "Network Hospitals",
-    description: "More network hospitals mean better cashless accessibility. Check for hospitals near you and preferred healthcare providers.",
+    description: "Hospitals where you can get cashless treatment without paying upfront.",
+    considerations: [
+      "Check for hospitals near your residence",
+      "More network hospitals = better accessibility",
+      "Verify your preferred hospitals are included",
+      "Check network quality, not just numbers",
+    ],
   },
   {
-    title: "Claim Settlement Ratio",
-    description: "Look for claim settlement ratio above 80% and quick turnaround time. Higher ratio indicates reliable claim processing.",
+    icon: Clock,
+    title: "Waiting Periods",
+    description: "Time before certain coverage begins. Understand different types.",
+    considerations: [
+      "Initial: 30 days for most policies",
+      "Pre-existing diseases: 1-4 years",
+      "Specific diseases: 1-2 years",
+      "Maternity: 9 months to 4 years",
+    ],
   },
   {
-    title: "Waiting Period",
-    description: "Shorter waiting periods are better. Initial waiting of 30 days, pre-existing disease cover in 2-3 years is standard.",
+    icon: Shield,
+    title: "Room Rent & Sub-limits",
+    description: "Restrictions on room type and various expenses. Can significantly impact claim.",
+    considerations: [
+      "No room rent limit is ideal",
+      "Percentage limits (1% of SI) are common",
+      "Sub-limits on specific treatments",
+      "Co-payment increases out-of-pocket cost",
+    ],
   },
-  {
-    title: "Sub-limits & Co-pay",
-    description: "Avoid policies with room rent limits or co-payment clauses. These increase out-of-pocket expenses during claims.",
-  },
-  {
-    title: "No Claim Bonus",
-    description: "Check NCB structure - some offer 50-100% bonus for claim-free years. This increases effective coverage without extra premium.",
-  },
+];
+
+const additionalFeatures = [
+  { feature: "No Claim Bonus", description: "Bonus sum insured or premium discount for claim-free years" },
+  { feature: "Restoration Benefit", description: "Reinstates sum insured if exhausted during the year" },
+  { feature: "Day Care Procedures", description: "Coverage for treatments not requiring 24-hour hospitalization" },
+  { feature: "Pre & Post Hospitalization", description: "Medical expenses before and after hospitalization" },
+  { feature: "Domiciliary Treatment", description: "Treatment at home when hospital not possible" },
+  { feature: "OPD Cover", description: "Outpatient expenses like doctor visits, diagnostic tests" },
+  { feature: "Maternity Cover", description: "Expenses related to childbirth (has waiting period)" },
+  { feature: "Health Check-up", description: "Free annual health screening for all insured members" },
+];
+
+const commonExclusions = [
+  "Pre-existing diseases during waiting period",
+  "Cosmetic/aesthetic treatments",
+  "Dental treatment (unless accident-related)",
+  "Vision/glasses (unless specifically covered)",
+  "Self-inflicted injuries",
+  "Drug/alcohol abuse related treatment",
+  "Experimental treatments",
+  "Obesity/surgery for weight loss",
+  "Naturopathy/ayurvedic treatment (unless covered)",
+  "Treatment outside India (unless global coverage)",
 ];
 
 const faqs = [
   {
-    question: "Which is the best health insurance company in India?",
-    answer: "There's no single best company as it depends on your needs. Star Health is known for wide network and comprehensive coverage. HDFC Ergo offers good digital experience. ICICI Lombard has global coverage options. Consider claim settlement ratio, network hospitals in your area, premium, and specific features when choosing.",
+    question: "What is the difference between individual and family floater health insurance?",
+    answer: "Individual health insurance provides separate sum insured for each family member. If one person uses their coverage, it doesn't affect others. Family floater provides a shared sum insured for all members - anyone can use up to the total coverage. Family floater is usually more economical for young families, while individual policies may be better for families with elderly members or those with chronic conditions.",
   },
   {
-    question: "Is cashless treatment better than reimbursement?",
-    answer: "Cashless treatment is more convenient as you don't have to pay upfront and claim later. However, cashless is only available at network hospitals. Reimbursement allows treatment at any hospital but requires you to pay first. Ideally, choose an insurer with wide network hospitals near you for cashless accessibility.",
-  },
-  {
-    question: "What is incurred claim ratio in health insurance?",
-    answer: "Incurred Claim Ratio (ICR) is the ratio of total claims paid to total premium collected. ICR between 60-90% is considered healthy - it indicates the insurer settles claims fairly without being unsustainable. Very high ICR (>100%) may indicate lax underwriting, while very low ICR (<50%) may indicate claim rejection tendency.",
+    question: "What is cashless claim and how does it work?",
+    answer: "Cashless claim allows you to get treated at network hospitals without paying upfront. The insurer settles the bill directly with the hospital. You only pay for non-covered items or amounts exceeding sum insured. For cashless claims, you need to inform the insurer in advance (for planned treatment) or within 24-48 hours for emergencies. The hospital coordinates with the insurer for approval.",
   },
   {
     question: "Can I port my health insurance to another company?",
-    answer: "Yes, IRDAI allows health insurance portability. You can switch insurers while retaining waiting period benefits. Apply for portability at least 45 days before renewal. The new insurer must accept the port-in request. All continuity benefits including waiting periods are transferred to the new policy.",
+    answer: "Yes, IRDAI allows health insurance portability. You can switch insurers while retaining waiting period benefits earned in your existing policy. Apply for portability at least 45 days before your policy renewal date. The new insurer must accept your port-in request, and all continuity benefits (waiting periods completed) are transferred. Your no-claim bonus may also be transferred.",
   },
   {
-    question: "Should I buy individual or family floater health insurance?",
-    answer: "For young families with low health risks, family floater is more economical and provides flexibility in coverage usage. For families with elderly members or those with health conditions, individual policies may be better as senior claims won't exhaust family coverage. Many people combine both approaches.",
+    question: "What is co-payment in health insurance?",
+    answer: "Co-payment is the percentage of claim amount you must pay from your pocket. For example, 20% co-payment means you pay ₹20,000 of a ₹1 lakh claim. Co-payment is common in senior citizen plans and policies for people with pre-existing conditions. Policies without co-payment have higher premiums but zero out-of-pocket expenses during claims.",
   },
   {
-    question: "What is restore benefit in health insurance?",
-    answer: "Restore benefit automatically reinstates your sum insured if it's exhausted during the policy year. For example, if you have ₹10 lakh coverage and use it all, restore benefit adds another ₹10 lakh for future claims in the same year. Some policies offer unlimited restoration, others restore only once. This is valuable for families.",
+    question: "How much health insurance coverage do I need?",
+    answer: "As a general rule, have at least 50% of your annual income or minimum ₹5-10 lakh per person. For families in metro cities, consider ₹10-20 lakh floater. Account for medical inflation, family history of illnesses, and lifestyle factors. Adding a super top-up plan can provide additional coverage (₹25-50 lakh) at low cost. Use our coverage estimator for a personalized recommendation.",
+  },
+  {
+    question: "What is the difference between sum insured and sum assured?",
+    answer: "Sum insured is used in general insurance (health, motor) and represents the maximum amount payable for claims - it's a reimbursement limit. Sum assured is used in life insurance and represents the guaranteed amount paid on the insured event. In health insurance, the sum insured is the maximum coverage available for medical expenses.",
   },
 ];
 
-const relatedPages = [
-  { title: "Complete Health Insurance Guide", description: "Everything about health insurance", href: "/health-insurance", icon: <Heart className="h-5 w-5" /> },
-  { title: "How Much Cover", description: "Calculate your coverage need", href: "/health-insurance/how-much-cover", icon: <IndianRupee className="h-5 w-5" /> },
-  { title: "Family Floater vs Individual", description: "Choose the right plan type", href: "/health-insurance/individual-vs-family-floater", icon: <Users className="h-5 w-5" /> },
-  { title: "Compare Plans", description: "Compare health insurance plans", href: "/tools/compare-health-insurance", icon: <Shield className="h-5 w-5" /> },
-];
-
-export default function BestPlansPage() {
+export default function UnderstandingHealthPlansPage() {
   return (
-    <div>
-      <HeroSection
-        badge="Plan Comparison"
-        title="Best Health Insurance Plans"
-        titleHighlight="in India 2024"
-        description="Compare the top health insurance plans from leading insurers. Analyze coverage, premiums, claim ratios, and find the perfect plan for your family's health protection."
-        primaryCta={{ label: "Compare Plans", href: "/tools/compare-health-insurance" }}
-        secondaryCta={{ label: "Calculate Premium", href: "/health-insurance/premium-calculator" }}
-        variant="gradient"
-      />
-
-      <div className="container px-4 md:px-6 py-12">
-        {/* Top Plans Table */}
-        <section className="mb-12">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Top Health Insurance Plans Comparison
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Compare leading plans based on coverage, features, and value for money
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+      <section className="hero-gradient text-white py-12">
+        <div className="container px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto">
+            <Badge className="bg-white/20 text-white border-0 mb-4">
+              <BookOpen className="h-3 w-3 mr-1" />
+              Educational Guide
+            </Badge>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              Understanding Health Insurance Plans
+            </h1>
+            <p className="text-lg text-blue-100">
+              A comprehensive educational guide to help you understand different types of health insurance, 
+              their features, and factors to consider when evaluating options.
             </p>
           </div>
+        </div>
+      </section>
 
-          <Card className="overflow-hidden">
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-slate-50">
-                    <TableHead>Insurer</TableHead>
-                    <TableHead>Plan Name</TableHead>
-                    <TableHead className="text-center">Sum Insured</TableHead>
-                    <TableHead className="text-center">Network</TableHead>
-                    <TableHead className="text-center">Claim Ratio</TableHead>
-                    <TableHead className="text-center">Rating</TableHead>
-                    <TableHead></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {topPlans.map((plan, index) => (
-                    <TableRow key={index} className="hover:bg-slate-50">
-                      <TableCell className="font-medium">{plan.insurer}</TableCell>
-                      <TableCell>{plan.plan}</TableCell>
-                      <TableCell className="text-center">{plan.sumInsured}</TableCell>
-                      <TableCell className="text-center">{plan.network.toLocaleString()}+</TableCell>
-                      <TableCell className="text-center">
-                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                          {plan.claimRatio}%
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-center">
-                        <div className="flex items-center justify-center gap-1">
-                          <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                          {plan.rating}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <Button size="sm" asChild>
-                          <Link href="/tools/compare-health-insurance">View</Link>
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+      {/* Important Notice */}
+      <section className="bg-amber-50 border-b border-amber-200">
+        <div className="container px-4 md:px-6 py-4">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-amber-800">
+              <strong>Educational Content:</strong> This guide explains health insurance concepts for educational purposes. 
+              We do not recommend or sell any specific insurance products. Consult a licensed insurance advisor for personalized advice.
             </div>
-          </Card>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        {/* Plan Details */}
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-            Featured Plans Detailed Review
+      <div className="container px-4 md:px-6 py-12">
+        {/* Introduction */}
+        <Card className="mb-8 border-l-4 border-l-[#dc2626]">
+          <CardContent className="pt-6">
+            <h2 className="text-xl font-semibold mb-3">What is Health Insurance?</h2>
+            <p className="text-muted-foreground">
+              Health insurance (also called mediclaim) provides financial protection against medical expenses due to illness, 
+              injury, or accidents. It covers hospitalization costs, day care procedures, and in some policies, outpatient expenses. 
+              With rising healthcare costs and medical inflation at 10-15% annually, health insurance is essential for protecting 
+              your savings from unexpected medical emergencies. Understanding different plan types and features helps you choose 
+              appropriate coverage for your family's needs.
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Plan Types */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <Heart className="h-6 w-6 text-[#dc2626]" />
+            Types of Health Insurance Plans
           </h2>
-          
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topPlans.slice(0, 3).map((plan, index) => (
-              <Card key={index} className="h-full border-2" style={{ borderColor: plan.color }}>
-                <CardHeader style={{ backgroundColor: `${plan.color}10` }}>
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <CardTitle>{plan.insurer}</CardTitle>
-                      <p className="text-sm text-muted-foreground">{plan.plan}</p>
-                    </div>
-                    <Badge style={{ backgroundColor: plan.color }} className="text-white">
-                      <Star className="h-3 w-3 mr-1 fill-white" /> {plan.rating}
-                    </Badge>
-                  </div>
+            {planTypes.map((plan, index) => (
+              <Card key={index} className="h-full">
+                <CardHeader>
+                  <CardTitle className="text-lg">{plan.title}</CardTitle>
+                  <CardDescription>{plan.description}</CardDescription>
                 </CardHeader>
-                <CardContent className="pt-6">
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                      <div>
-                        <p className="text-muted-foreground">Sum Insured</p>
-                        <p className="font-semibold">{plan.sumInsured}</p>
-                      </div>
-                      <div>
-                        <p className="text-muted-foreground">Premium</p>
-                        <p className="font-semibold">{plan.premium}/year</p>
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground mb-2">Key Features:</p>
-                      <ul className="space-y-1">
-                        {plan.features.map((feature, i) => (
-                          <li key={i} className="flex items-center gap-2 text-sm">
-                            <CheckCircle className="h-4 w-4 text-green-600" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <Button className="w-full" style={{ backgroundColor: plan.color }} asChild>
-                      <Link href="/tools/compare-health-insurance">
-                        Compare Now
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
+                <CardContent>
+                  <ul className="space-y-2 mb-4">
+                    {plan.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm">
+                        <CheckCircle className="h-4 w-4 text-[#059669] flex-shrink-0 mt-0.5" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="bg-slate-50 p-3 rounded-lg">
+                    <p className="text-sm text-muted-foreground">
+                      <strong>Ideal for:</strong> {plan.idealFor}
+                    </p>
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </section>
+        </div>
 
-        {/* Comparison Factors */}
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-            How to Compare Health Insurance Plans
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {comparisonFactors.map((factor, index) => (
+        {/* Key Features */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Key Features to Understand</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {keyFeatures.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <Card key={index}>
+                  <CardHeader>
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-lg bg-[#dc2626]/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="h-6 w-6 text-[#dc2626]" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg">{item.title}</CardTitle>
+                        <CardDescription>{item.description}</CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {item.considerations.map((point, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm">
+                          <CheckCircle className="h-4 w-4 text-[#059669] flex-shrink-0 mt-0.5" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Additional Features */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Additional Features to Look For</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {additionalFeatures.map((item, index) => (
               <Card key={index}>
-                <CardContent className="pt-6">
-                  <h3 className="font-semibold mb-2">{factor.title}</h3>
-                  <p className="text-sm text-muted-foreground">{factor.description}</p>
+                <CardContent className="pt-4">
+                  <h3 className="font-semibold text-sm mb-1">{item.feature}</h3>
+                  <p className="text-xs text-muted-foreground">{item.description}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </section>
+        </div>
+
+        {/* Common Exclusions */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Common Exclusions to Know</h2>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {commonExclusions.map((exclusion, index) => (
+                  <div key={index} className="flex items-start gap-2 p-3 bg-slate-50 rounded-lg">
+                    <AlertTriangle className="h-4 w-4 text-amber-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm">{exclusion}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground mt-4">
+                Note: Exclusions vary by policy. Always read the policy document for complete list of inclusions and exclusions.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Do's and Don'ts */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Do's and Don'ts</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="border-green-200 bg-green-50">
+              <CardHeader>
+                <CardTitle className="text-[#059669] flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5" />
+                  Do's
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {[
+                    "Disclose all pre-existing conditions honestly",
+                    "Check network hospitals in your area",
+                    "Understand all waiting periods applicable",
+                    "Read room rent and sub-limit clauses",
+                    "Compare claim settlement ratios",
+                    "Review policy annually and enhance coverage",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm">
+                      <CheckCircle className="h-4 w-4 text-[#059669] flex-shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+            <Card className="border-red-200 bg-red-50">
+              <CardHeader>
+                <CardTitle className="text-[#dc2626] flex items-center gap-2">
+                  <AlertTriangle className="h-5 w-5" />
+                  Don'ts
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {[
+                    "Hide medical history or existing conditions",
+                    "Choose based only on low premium",
+                    "Ignore co-payment and sub-limit clauses",
+                    "Forget to check claim settlement track record",
+                    "Skip reading exclusions carefully",
+                    "Delay claim intimation to insurer",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm">
+                      <AlertTriangle className="h-4 w-4 text-[#dc2626] flex-shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
 
         {/* FAQs */}
-        <FAQAccordion faqs={faqs} title="Frequently Asked Questions" />
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <Card key={index}>
+                <CardHeader>
+                  <CardTitle className="text-base">{faq.question}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
 
-        {/* Related Pages */}
-        <RelatedPages title="Learn More About Health Insurance" pages={relatedPages} />
+        {/* Educational Tools */}
+        <Card className="bg-gradient-to-r from-[#dc2626] to-[#059669] text-white">
+          <CardContent className="pt-6">
+            <div className="text-center mb-6">
+              <h3 className="text-xl font-bold mb-2">Educational Tools</h3>
+              <p className="text-green-100">Use our calculators to estimate your health coverage needs</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild className="bg-white text-[#dc2626] hover:bg-red-50">
+                <Link href="/tools/health-coverage-estimator">
+                  <Heart className="mr-2 h-4 w-4" />
+                  Coverage Estimator
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="border-white text-white hover:bg-white/10">
+                <Link href="/health-insurance/how-much-cover">
+                  Learn About Coverage
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
 
-        {/* CTA */}
-        <CTASection
-          title="Compare Plans Side by Side"
-          description="Use our comparison tool to analyze multiple plans, check premiums, and find the best health insurance for your family."
-          primaryCta={{ label: "Compare Now", href: "/tools/compare-health-insurance" }}
-          secondaryCta={{ label: "Get Quote", href: "/health-insurance/premium-calculator" }}
-        />
+        {/* Official Resources */}
+        <div className="mt-12 text-center">
+          <p className="text-sm text-muted-foreground mb-2">
+            Verify information from official sources:
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <a 
+              href="https://www.irdai.gov.in/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-[#1e40af] hover:underline"
+            >
+              IRDAI Website
+            </a>
+            <a 
+              href="https://www.gibl.in/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-[#1e40af] hover:underline"
+            >
+              IRDAI Grievance Portal
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Phone, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator } from "lucide-react";
 
 interface CTASectionProps {
   title: string;
@@ -58,15 +58,23 @@ export function CTASection({
   );
 }
 
-interface ContactCTAProps {
+interface EducationalCTAProps {
   title?: string;
   description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
-export function ContactCTA({
-  title = "Need Help? Talk to Our Experts",
-  description = "Our certified financial advisors are here to help you make the right decisions.",
-}: ContactCTAProps) {
+export function EducationalCTA({
+  title = "Continue Your Learning",
+  description = "Explore more educational content and tools to build your financial knowledge.",
+  primaryLabel = "Browse All Guides",
+  primaryHref = "/guides",
+  secondaryLabel = "Use Calculators",
+  secondaryHref = "/tools/financial-health-check",
+}: EducationalCTAProps) {
   return (
     <section className="bg-gradient-to-r from-[#1e40af] to-[#059669] rounded-xl my-12">
       <div className="container px-6 py-12">
@@ -80,16 +88,38 @@ export function ContactCTA({
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="bg-white text-[#1e40af] hover:bg-blue-50">
-              <Phone className="mr-2 h-4 w-4" />
-              Call Now
+            <Button size="lg" className="bg-white text-[#1e40af] hover:bg-blue-50" asChild>
+              <Link href={primaryHref}>
+                <BookOpen className="mr-2 h-4 w-4" />
+                {primaryLabel}
+              </Link>
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-              <MessageCircle className="mr-2 h-4 w-4" />
-              Chat with Us
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10" asChild>
+              <Link href={secondaryHref}>
+                <Calculator className="mr-2 h-4 w-4" />
+                {secondaryLabel}
+              </Link>
             </Button>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+interface DisclaimerCTAProps {
+  message?: string;
+}
+
+export function DisclaimerCTA({
+  message = "This is an educational platform. We do not provide financial advice or sell any products. Always consult qualified professionals before making financial decisions.",
+}: DisclaimerCTAProps) {
+  return (
+    <section className="bg-amber-50 border border-amber-200 rounded-xl my-8">
+      <div className="container px-6 py-6">
+        <p className="text-sm text-amber-800 text-center">
+          <strong>Note:</strong> {message}
+        </p>
       </div>
     </section>
   );

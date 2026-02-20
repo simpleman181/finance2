@@ -1,11 +1,13 @@
 import { Metadata } from "next";
 import { HeroSection } from "@/components/shared/hero-section";
 import { ContentCard, ContentGrid } from "@/components/shared/content-card";
-import { CTASection, ContactCTA } from "@/components/shared/cta-section";
+import { EducationalCTA } from "@/components/shared/cta-section";
 import { FAQAccordion } from "@/components/shared/faq-accordion";
-import { RelatedPages } from "@/components/shared/related-pages";
-import { QuickLinks } from "@/components/shared/related-pages";
+import { RelatedPages, QuickLinks } from "@/components/shared/related-pages";
 import { ComparisonTable } from "@/components/shared/comparison-table";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
+import { LastUpdated } from "@/components/shared/last-updated";
+import { generateFAQSchema, generateArticleSchema } from "@/lib/schema";
 import {
   Shield,
   Calculator,
@@ -17,14 +19,32 @@ import {
   Award,
 } from "lucide-react";
 
+const baseUrl = "https://financetaxguru.com";
+const pageUrl = `${baseUrl}/term-insurance`;
+const datePublished = "2024-01-01";
+const dateModified = "2025-01-15";
+
 export const metadata: Metadata = {
-  title: "Complete Guide to Term Insurance in India 2024 | FinanceTaxPro",
-  description: "Everything you need to know about term insurance in India. Learn how to choose the right plan, compare premiums, understand riders, and secure your family's financial future.",
-  keywords: ["term insurance", "term life insurance India", "best term insurance", "term insurance guide", "life insurance India"],
+  title: "Complete Guide to Term Insurance in India 2025 | FinanceTaxGuru",
+  description: "Everything you need to know about term insurance in India. Learn how to choose the right coverage, understand claim settlement ratios, riders, and secure your family's financial future. Free educational guide.",
+  keywords: ["term insurance", "term life insurance India", "term insurance guide", "life insurance India", "term insurance education", "how to choose term insurance"],
+  authors: [{ name: "FinanceTaxGuru Editorial Team" }],
+  alternates: {
+    canonical: pageUrl,
+  },
   openGraph: {
-    title: "Complete Guide to Term Insurance in India 2024",
-    description: "Comprehensive guide to understanding and buying term insurance in India",
+    title: "Complete Guide to Term Insurance in India 2025",
+    description: "Comprehensive educational guide to understanding term insurance in India. Free, unbiased information.",
     type: "article",
+    url: pageUrl,
+    publishedTime: datePublished,
+    modifiedTime: dateModified,
+    authors: ["FinanceTaxGuru Editorial Team"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Complete Guide to Term Insurance in India",
+    description: "Free educational guide to understanding term insurance in India.",
   },
 };
 
@@ -104,9 +124,45 @@ const documents = [
   "Medical Reports (if required based on coverage amount)",
 ];
 
+// JSON-LD Structured Data
+const articleSchema = generateArticleSchema({
+  title: "Complete Guide to Term Insurance in India",
+  description: "Everything you need to know about term insurance in India. Learn how to choose the right coverage, understand claim settlement ratios, and secure your family's financial future.",
+  url: pageUrl,
+  datePublished,
+  dateModified,
+});
+
+const faqSchema = generateFAQSchema([
+  {
+    question: "What is term insurance and how is it different from other life insurance?",
+    answer: "Term insurance is a pure life insurance product that provides coverage for a specific period (term). Unlike traditional life insurance plans, it doesn't have any investment component or maturity benefit. If the policyholder dies during the term, the nominee receives the sum assured. This makes term insurance the most affordable way to get high life coverage.",
+  },
+  {
+    question: "How much term insurance coverage do I need?",
+    answer: "A general rule of thumb is to have coverage of 10-15 times your annual income. However, the ideal coverage depends on factors like your age, number of dependents, existing loans, future financial goals, and current expenses.",
+  },
+  {
+    question: "What is the right age to buy term insurance?",
+    answer: "The earlier, the better. Buying term insurance in your 20s or early 30s helps you lock in lower premiums for the entire policy term. Premiums increase with age due to higher health risks.",
+  },
+]);
+
+const breadcrumbItems = [{ label: "Term Insurance", href: "/term-insurance" }];
+
 export default function TermInsurancePage() {
   return (
     <div>
+      {/* JSON-LD Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      
       <HeroSection
         badge="Complete Guide"
         title="Everything You Need to Know About"
@@ -118,6 +174,12 @@ export default function TermInsurancePage() {
       />
 
       <div className="container px-4 md:px-6 py-12">
+        {/* Breadcrumb Navigation */}
+        <Breadcrumb items={breadcrumbItems} className="mb-6" />
+        
+        {/* Last Updated Date */}
+        <LastUpdated date="January 2025" className="mb-6" />
+        
         <QuickLinks title="Jump To Section" links={quickLinks} />
 
         {/* Introduction Section */}
@@ -275,14 +337,14 @@ export default function TermInsurancePage() {
         <RelatedPages title="Explore More on Term Insurance" pages={relatedPages} />
 
         {/* CTA Section */}
-        <CTASection
-          title="Ready to Secure Your Family's Future?"
-          description="Use our premium calculator to get instant quotes from top insurers. Compare plans and find the best coverage at the most affordable price."
-          primaryCta={{ label: "Calculate Premium Now", href: "/term-insurance/premium-calculator" }}
-          secondaryCta={{ label: "Compare Plans", href: "/term-insurance/best-plans" }}
+        <EducationalCTA
+          title="Continue Learning About Term Insurance"
+          description="Explore more educational content and tools to understand your insurance needs."
+          primaryLabel="Coverage Estimator"
+          primaryHref="/tools/term-coverage-calculator"
+          secondaryLabel="Learn How to Choose"
+          secondaryHref="/tools/compare-term-insurance"
         />
-
-        <ContactCTA />
       </div>
     </div>
   );

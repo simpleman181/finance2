@@ -3,7 +3,7 @@ import { HeroSection } from "@/components/shared/hero-section";
 import { ContentCard, ContentGrid } from "@/components/shared/content-card";
 import { FAQAccordion } from "@/components/shared/faq-accordion";
 import { RelatedPages } from "@/components/shared/related-pages";
-import { CTASection, ContactCTA } from "@/components/shared/cta-section";
+import { CTASection, EducationalCTA } from "@/components/shared/cta-section";
 import { QuickLinks } from "@/components/shared/related-pages";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -264,14 +264,14 @@ export default function TaxGuidePage() {
         <RelatedPages title="Explore More Tax Topics" pages={relatedPages} />
 
         {/* CTA */}
-        <CTASection
-          title="Calculate Your Tax Now"
-          description="Use our income tax calculator to compare old and new regimes and find your tax liability."
-          primaryCta={{ label: "Calculate Tax", href: "/tax/income-tax-calculator" }}
-          secondaryCta={{ label: "Compare Regimes", href: "/tax/old-vs-new-regime" }}
+        <EducationalCTA
+          title="Continue Learning About Tax"
+          description="Explore more educational content and tools to understand your tax obligations."
+          primaryLabel="Tax Calculator"
+          primaryHref="/tax/income-tax-calculator"
+          secondaryLabel="Compare Regimes"
+          secondaryHref="/tax/old-vs-new-regime"
         />
-
-        <ContactCTA />
       </div>
     </div>
   );
