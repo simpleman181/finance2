@@ -4,19 +4,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import {
   Shield,
-  Heart,
   Receipt,
   TrendingUp,
   Calculator,
   ArrowRight,
   CheckCircle,
-  BookOpen,
   Award,
   Clock,
-  Target,
   ChevronRight,
+  BookOpen,
+  Target,
   GraduationCap,
-  Lightbulb,
   AlertTriangle,
 } from "lucide-react";
 
@@ -48,65 +46,76 @@ const categories = [
     ],
   },
   {
+    title: "Tax Planning",
+    description: "Maximize your tax savings under the Income Tax Act. Learn about deductions, exemptions, and smart tax-saving strategies.",
+    icon: Receipt,
+    color: "#059669",
+    href: "/tax",
+    links: [
+      { label: "Complete Tax Guide", href: "/tax" },
+      { label: "Section 80C", href: "/tax/section-80c" },
+      { label: "Old vs New Regime", href: "/tax/old-vs-new-regime" },
+      { label: "Tax Calculator", href: "/tax/income-tax-calculator" },
+    ],
+  },
+  {
     title: "Personal Finance",
     description: "Build financial literacy - budgeting, saving, investing basics, retirement planning, and wealth creation fundamentals.",
     icon: TrendingUp,
     color: "#7c3aed",
     href: "/investing",
     links: [
-      { label: "Finance Basics", href: "/investing" },
+      { label: "Personal Finance Basics", href: "/investing" },
       { label: "What is SIP", href: "/investing/what-is-sip" },
+      { label: "Best Mutual Funds", href: "/investing/best-mutual-funds-beginners" },
       { label: "Emergency Fund Guide", href: "/investing/emergency-fund" },
       { label: "Retirement Planning", href: "/investing/retirement-planning" },
     ],
   },
   {
-    title: "Educational Calculators",
-    description: "Learn how financial calculations work. These educational tools help you understand coverage needs, tax calculations, and investment returns.",
+    title: "Tools & Calculators",
+    description: "Learn how financial calculations work. Make informed financial decisions with our interactive calculators. Plan investments, compare insurance, and optimize your taxes.",
     icon: Calculator,
     color: "#ea580c",
-    href: "/tools/term-coverage-calculator",
+    href: "/tools/compare-term-insurance",
     links: [
-      { label: "Coverage Estimator", href: "/tools/term-coverage-calculator" },
-      { label: "Tax Calculator", href: "/tax/income-tax-calculator" },
-      { label: "SIP Return Calculator", href: "/tools/sip-return-calculator" },
+      { label: "SIP Calculator", href: "/tools/sip-return-calculator" },
+      { label: "EMI Calculator", href: "/tools/emi-calculator" },
+      { label: "Tax Saving Planner", href: "/tools/tax-saving-planner" },
       { label: "Financial Health Check", href: "/tools/financial-health-check" },
+      { label: "Coverage Estimator", href: "/tools/term-coverage-calculator" },
     ],
   },
 ];
 
-const featuredTopics = [
+const featuredTools = [
   {
-    title: "How Much Term Insurance Cover Do You Need?",
-    description: "Learn the methods to calculate your ideal term insurance coverage based on income, liabilities, and family needs.",
-    href: "/term-insurance/how-much-cover",
+    title: "Term Insurance Premium Calculator",
+    description: "Calculate your term insurance premium based on age, coverage, and policy term.",
+    href: "/term-insurance/premium-calculator",
     icon: Shield,
     color: "#1e40af",
-    category: "Insurance",
   },
   {
-    title: "Understanding Income Tax Slabs",
-    description: "Complete guide to income tax slabs in India for different age groups and income levels under both tax regimes.",
-    href: "/tax/income-tax-slabs",
+    title: "Income Tax Calculator",
+    description: "Calculate your income tax liability under old and new tax regimes.",
+    href: "/tax/income-tax-calculator",
     icon: Receipt,
     color: "#059669",
-    category: "Tax",
   },
   {
-    title: "What is SIP and How Does it Work?",
-    description: "A beginner-friendly explanation of Systematic Investment Plans and how they help in wealth creation over time.",
-    href: "/investing/what-is-sip",
+    title: "SIP Return Calculator",
+    description: "Estimate your mutual fund returns with our SIP calculator.",
+    href: "/tools/sip-return-calculator",
     icon: TrendingUp,
     color: "#7c3aed",
-    category: "Investing",
   },
   {
-    title: "Health Insurance Waiting Periods",
-    description: "Understand different types of waiting periods in health insurance and how they affect your coverage.",
-    href: "/health-insurance/waiting-period",
-    icon: Heart,
-    color: "#dc2626",
-    category: "Insurance",
+    title: "EMI Calculator",
+    description: "Calculate your loan EMI for home, car, or personal loans.",
+    href: "/tools/emi-calculator",
+    icon: Calculator,
+    color: "#ea580c",
   },
 ];
 
@@ -126,30 +135,6 @@ const features = [
   "Coverage of common mistakes and how to avoid them",
 ];
 
-const learningPaths = [
-  {
-    title: "Insurance Basics",
-    description: "Start here if you're new to insurance concepts",
-    topics: ["What is term insurance", "How health insurance works", "Understanding claim process"],
-    icon: Shield,
-    color: "#1e40af",
-  },
-  {
-    title: "Tax Fundamentals",
-    description: "Understand how income tax works in India",
-    topics: ["Tax slabs and regimes", "Section 80C deductions", "Capital gains taxation"],
-    icon: Receipt,
-    color: "#059669",
-  },
-  {
-    title: "Investment Basics",
-    description: "Learn the fundamentals of investing",
-    topics: ["What is SIP", "Emergency fund importance", "Retirement planning basics"],
-    icon: TrendingUp,
-    color: "#7c3aed",
-  },
-];
-
 export default function HomePage() {
   return (
     <div className="min-h-screen">
@@ -159,36 +144,30 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <Badge className="bg-white/20 text-white border-0">
-                <GraduationCap className="h-3 w-3 mr-1" />
-                Free Financial Education Platform
+                India&apos;s #1 Finance, Tax & Insurance Education Platform
               </Badge>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                Learn Finance,{" "}
-                <span className="text-yellow-300">Insurance & Tax</span>{" "}
-                in India
+                <span className="text-yellow-300">Free Financial Education for Every Indian</span>{" "}
               </h1>
               <p className="text-lg md:text-xl text-blue-100 max-w-xl">
-                A free educational resource to help Indians understand personal finance, 
-                insurance concepts, and taxation. No products sold, no hidden agenda - 
-                just unbiased knowledge.
+                A free educational resource to help Indians understand personal finance,
+                insurance concepts, and taxation. No products sold, no hidden agenda —
+                just unbiased knowledge. SabPataKaro is dedicated to improving financial
+                literacy across India.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button asChild size="lg" className="cta-button text-white">
                   <Link href="/term-insurance">
-                    <BookOpen className="mr-2 h-4 w-4" />
-                    Start Learning
+                    Explore Term Insurance
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="secondary">
-                  <Link href="/tools/financial-health-check">
-                    Financial Health Check
+                  <Link href="/tax">
+                    Calculate Your Tax
                   </Link>
                 </Button>
               </div>
-              <p className="text-sm text-blue-200 flex items-center gap-2">
-                <CheckCircle className="h-4 w-4" />
-                100% Free • No Registration • No Sales
-              </p>
             </div>
             <div className="hidden lg:block">
               <div className="relative">
@@ -200,7 +179,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="font-semibold">Tax Education</p>
-                      <p className="text-sm text-blue-100">Learn about deductions & exemptions</p>
+                      <p className="text-sm text-blue-100">Learn about deductions &amp; exemptions</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -209,7 +188,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="font-semibold">Insurance Concepts</p>
-                      <p className="text-sm text-blue-100">Understand coverage, claims & policies</p>
+                      <p className="text-sm text-blue-100">Understand coverage, claims &amp; policies</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -218,7 +197,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="font-semibold">Investment Basics</p>
-                      <p className="text-sm text-blue-100">Learn about SIPs, mutual funds & more</p>
+                      <p className="text-sm text-blue-100">Learn about SIPs, mutual funds &amp; more</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -243,8 +222,8 @@ export default function HomePage() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div className="text-sm text-amber-800">
-              <strong>Educational Purpose Only:</strong> This website provides general financial education and information. 
-              We do not sell insurance, offer financial advice, or recommend specific products. 
+              <strong>Educational Purpose Only:</strong> This website provides general financial education and information.
+              We do not sell insurance, offer financial advice, or recommend specific products.
               Always consult qualified professionals before making financial decisions.
             </div>
           </div>
@@ -279,12 +258,12 @@ export default function HomePage() {
             <span className="gradient-text">Knowledge Base</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive educational content on insurance, taxation, and personal finance 
-            to build your financial literacy from the ground up.
+            Comprehensive guides on insurance, tax planning, and investments
+            to help you make informed financial decisions.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((category, index) => {
             const Icon = category.icon;
             return (
@@ -323,144 +302,106 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Topics Section */}
+      {/* Featured Tools Section */}
       <section className="bg-gradient-to-br from-slate-50 to-blue-50 border-y">
         <div className="container px-4 md:px-6 py-16 md:py-20">
           <div className="text-center mb-12">
             <Badge className="mb-4" variant="outline">
-              <Lightbulb className="h-3 w-3 mr-1" />
-              Popular Topics
+              Interactive Tools
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Start Your{" "}
-              <span className="gradient-text">Learning Journey</span>
+              Financial{" "}
+              <span className="gradient-text">Calculators &amp; Tools</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              These are some of our most-read educational articles to help you 
-              understand important financial concepts.
+              Make smart financial decisions with our easy-to-use calculators.
+              Get instant results and plan your finances better.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredTopics.map((topic, index) => {
-              const Icon = topic.icon;
+            {featuredTools.map((tool, index) => {
+              const Icon = tool.icon;
               return (
-                <Link key={index} href={topic.href}>
+                <Link key={index} href={tool.href}>
                   <Card className="card-hover h-full group">
                     <CardHeader>
                       <div
                         className="w-12 h-12 rounded-xl flex items-center justify-center mb-3"
-                        style={{ backgroundColor: `${topic.color}15` }}
+                        style={{ backgroundColor: `${tool.color}15` }}
                       >
-                        <Icon className="h-6 w-6" style={{ color: topic.color }} />
+                        <Icon className="h-6 w-6" style={{ color: tool.color }} />
                       </div>
-                      <Badge variant="outline" className="w-fit text-xs mb-2">
-                        {topic.category}
-                      </Badge>
                       <CardTitle className="text-lg group-hover:text-[#1e40af] transition-colors">
-                        {topic.title}
+                        {tool.title}
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-muted-foreground">{topic.description}</p>
+                      <p className="text-sm text-muted-foreground">{tool.description}</p>
                     </CardContent>
                   </Card>
                 </Link>
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* Learning Paths Section */}
-      <section className="container px-4 md:px-6 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            <span className="gradient-text">Learning Paths</span> for Beginners
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            New to finance? Follow these structured learning paths to build your knowledge step by step.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {learningPaths.map((path, index) => {
-            const Icon = path.icon;
-            return (
-              <Card key={index} className="h-full">
-                <CardHeader>
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-3"
-                    style={{ backgroundColor: `${path.color}15` }}
-                  >
-                    <Icon className="h-6 w-6" style={{ color: path.color }} />
-                  </div>
-                  <CardTitle>{path.title}</CardTitle>
-                  <CardDescription>{path.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {path.topics.map((topic, i) => (
-                      <li key={i} className="flex items-center gap-2 text-sm">
-                        <CheckCircle className="h-4 w-4 text-[#059669]" />
-                        {topic}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            );
-          })}
+          <div className="text-center mt-8">
+            <Button asChild variant="outline" size="lg">
+              <Link href="/tools/sip-return-calculator">
+                View All Tools
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* Why Trust Us Section */}
-      <section className="bg-slate-50">
-        <div className="container px-4 md:px-6 py-16 md:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Badge className="mb-4" variant="outline">
-                Our Mission
-              </Badge>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Free Financial Education for{" "}
-                <span className="gradient-text">Every Indian</span>
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                FinanceTaxGuru is a free educational platform dedicated to improving financial literacy in India. 
-                We believe everyone deserves access to unbiased financial knowledge without any sales pressure.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {features.map((feature, index) => (
-                  <div key={index} className="flex items-start gap-3">
-                    <CheckCircle className="h-5 w-5 text-[#059669] flex-shrink-0 mt-0.5" />
-                    <span className="text-sm">{feature}</span>
-                  </div>
-                ))}
-              </div>
+      <section className="container px-4 md:px-6 py-16 md:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <Badge className="mb-4" variant="outline">
+              Why Choose Us
+            </Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              Trusted by Thousands of{" "}
+              <span className="gradient-text">Indian Investors</span>
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              SabPataKaro is your reliable partner for all financial decisions.
+              Our expert-researched content helps you navigate the complex world
+              of insurance, taxes, and investments with confidence.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {features.map((feature, index) => (
+                <div key={index} className="flex items-start gap-3">
+                  <CheckCircle className="h-5 w-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                  <span className="text-sm">{feature}</span>
+                </div>
+              ))}
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <Card className="p-6 text-center">
-                <BookOpen className="h-8 w-8 text-[#1e40af] mx-auto mb-3" />
-                <p className="text-2xl font-bold">Free</p>
-                <p className="text-sm text-muted-foreground">Forever</p>
-              </Card>
-              <Card className="p-6 text-center">
-                <Award className="h-8 w-8 text-[#7c3aed] mx-auto mb-3" />
-                <p className="text-2xl font-bold">Quality</p>
-                <p className="text-sm text-muted-foreground">Content</p>
-              </Card>
-              <Card className="p-6 text-center">
-                <Target className="h-8 w-8 text-[#059669] mx-auto mb-3" />
-                <p className="text-2xl font-bold">Unbiased</p>
-                <p className="text-sm text-muted-foreground">Information</p>
-              </Card>
-              <Card className="p-6 text-center">
-                <Clock className="h-8 w-8 text-[#ea580c] mx-auto mb-3" />
-                <p className="text-2xl font-bold">Updated</p>
-                <p className="text-sm text-muted-foreground">Regularly</p>
-              </Card>
-            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <Card className="p-6 text-center">
+              <BookOpen className="h-8 w-8 text-[#1e40af] mx-auto mb-3" />
+              <p className="text-2xl font-bold">Free</p>
+              <p className="text-sm text-muted-foreground">Forever</p>
+            </Card>
+            <Card className="p-6 text-center">
+              <Award className="h-8 w-8 text-[#7c3aed] mx-auto mb-3" />
+              <p className="text-2xl font-bold">Quality</p>
+              <p className="text-sm text-muted-foreground">Content</p>
+            </Card>
+            <Card className="p-6 text-center">
+              <Target className="h-8 w-8 text-[#059669] mx-auto mb-3" />
+              <p className="text-2xl font-bold">Unbiased</p>
+              <p className="text-sm text-muted-foreground">Information</p>
+            </Card>
+            <Card className="p-6 text-center">
+              <Clock className="h-8 w-8 text-[#ea580c] mx-auto mb-3" />
+              <p className="text-2xl font-bold">Updated</p>
+              <p className="text-sm text-muted-foreground">Regularly</p>
+            </Card>
           </div>
         </div>
       </section>
@@ -472,7 +413,7 @@ export default function HomePage() {
             Ready to Improve Your Financial Knowledge?
           </h2>
           <p className="text-lg text-blue-100 max-w-2xl mx-auto mb-8">
-            Start your journey to financial literacy today. Our comprehensive guides 
+            Start your journey to financial literacy today. Our comprehensive guides
             and educational tools are free for everyone.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
